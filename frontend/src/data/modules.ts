@@ -102,6 +102,17 @@ export const MODULES: ModuleMeta[] = [
     metrics: ["报告总数", "已完成报告", "失败报告"],
   },
   {
+    key: "report_selection",
+    name: "报告选区",
+    entity: "报告选区",
+    desc: "跨页选取同实验同维度切片，形成报告取材与引用选区",
+    fields: ["选区编码", "选区名称", "实验编码", "切片维度", "人群窗口"],
+    statuses: ["编辑中", "待取材", "已取材"],
+    actions: ["提交取材", "完成取材"],
+    actionTargets: {"提交取材": "待取材", "完成取材": "已取材"},
+    metrics: ["选区总数", "待取材", "已取材"],
+  },
+  {
     key: "report_dist",
     name: "报告分发",
     entity: "分发记录",

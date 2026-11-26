@@ -545,3 +545,8 @@ SEED_ROWS: dict[str, list[dict[str, Any]]] = {
   '刷新策略': '指标查询服务样例3',
   '调用限额': '指标查询服务样例3'}]
 }
+
+# 追加 E1 mobile/desktop → 报告选区 → 取材引用 的剧本场景数据。
+from app.scenario_seed import augment_seed as _augment_seed  # noqa: E402
+
+_augment_seed(SEED_ROWS)

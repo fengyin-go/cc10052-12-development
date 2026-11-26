@@ -1,5 +1,7 @@
 <template>
-  <section class="page" :data-module="meta.key">
+  <SegmentSliceView v-if="moduleKey === 'segment_slice'" :module-key="moduleKey" />
+  <ReportGenView v-else-if="moduleKey === 'report_gen'" :module-key="moduleKey" />
+  <section v-else class="page" :data-module="meta.key">
     <header class="page-head">
       <div>
         <h2>{{ meta.name }}</h2>
@@ -96,6 +98,8 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
 
+import ReportGenView from '@/views/ReportGenView.vue'
+import SegmentSliceView from '@/views/SegmentSliceView.vue'
 import {
   createEntry,
   downloadEntries,

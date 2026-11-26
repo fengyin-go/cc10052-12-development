@@ -29,3 +29,13 @@ class EntryPayload(BaseModel):
 class ActionPayload(BaseModel):
     action: str
     remark: str | None = None
+    # 报告选区 / 取材流程可能随动作携带的上下文（全部可选，不影响既有模块）
+    selection_id: int | None = None
+    selection_code: str | None = None
+    item_id: int | None = None
+    item_ids: list[int] | None = None
+    slice_ids: list[int] | None = None
+    reason: str | None = None
+    decisions: list[dict[str, Any]] | dict[str, Any] | None = None
+    expected_version: int | None = None
+    force: bool | None = None
